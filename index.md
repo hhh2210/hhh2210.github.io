@@ -4,7 +4,7 @@ title: About
 show_title: false
 seo_title: "Zhuoyuan Hao (Larry Hao) — LLM Reasoning & Reward Hacking"
 og_title: "Zhuoyuan Hao (Larry Hao) — LLM Reasoning and Reward Hacking Researcher"
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-04
 permalink: /
 description: "Zhuoyuan Hao (Larry Hao) researches how LLMs reason and how RL systems fail: first author of Echoes as Anchors (ICLR 2026) and co-first author of CHERRL."
 keywords: "Larry Hao, Zhuoyuan Hao, LLM reasoning researcher, reinforcement learning researcher, reward hacking, trustworthy AI, mechanistic interpretability, reasoning attention, agent systems, Echoes as Anchors, CHERRL, ICLR 2026"
@@ -19,6 +19,8 @@ bio: |
   Graduated in three years from Harbin Institute of Technology, Shenzhen (HITSZ), advised by [Jing Li](https://www.li-jing.com/).
   Pursuing a 2-year MPhil in Computer Science and Engineering at HKUST, advised by [May Fung](https://mayrfung.github.io/).
   Research intern at the THUAIS Lab, Tsinghua University, advised by [Xiaozhi Wang](https://bakser.github.io/).
+
+  Off the screen, I rowed 7 seat in a men's eight — the seat that carries stroke's rhythm to the other side of the boat.
 ---
 
 {% include hero.html %}

@@ -20,7 +20,7 @@ bio: |
   Pursuing a 2-year MPhil in Computer Science and Engineering at HKUST, advised by [May Fung](https://mayrfung.github.io/).
   Research intern at the THUAIS Lab, Tsinghua University, advised by [Xiaozhi Wang](https://bakser.github.io/).
 
-  Off the screen, I rowed 7 seat in a men's eight — the seat that carries stroke's rhythm to the other side of the boat.
+  Off the screen, I rowed 7 seat in HITSZ's men's eight — the seat that carries stroke's rhythm to the other side of the boat.
 ---
 
 {% include hero.html %}

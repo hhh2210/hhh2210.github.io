@@ -703,3 +703,37 @@ code, pre, .highlight {
 
   .pub-row__venue { width: auto; }
 }
+
+// ---- Canvas films in posts (assets/film) ----
+
+.film { margin: 1.6em 0; }
+
+.film canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #f3f0e7;
+  cursor: pointer;
+}
+
+.film figcaption {
+  margin-top: 8px;
+  color: #5e5d59;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.film button {
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}

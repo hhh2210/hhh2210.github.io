@@ -50,6 +50,11 @@ last_modified_at: 2026-11-05
 
 后来专门搭了动态测试去抓，发现“白一下”来自好几个不同的地方：有的是新插入的 DOM 还没轮到处理；有的是 CSS-in-JS 改了一条规则，触发了整页恢复原色再重算；还有的是多页应用（MPA）跳转后，新文档第一帧已经画出来了，主题判断还没跑完。在一个带主题标记的 CSS-in-JS fixture 上，浅色画面能停接近一秒，复现和测量都留在了 [#4](https://github.com/hhh2210/semantic-dark/pull/4) 里。
 
+<figure class="film">
+  <canvas data-film="dark-flash" width="1280" height="720" role="img" aria-label="动画：在暗色页面上点链接。修之前，新页面先白屏再变暗；先垫一层暗底之后，画面一直是暗的。"></canvas>
+  <figcaption>多页跳转时的那一下白，示意，时间经过放慢。 <button type="button" data-film-toggle hidden>暂停</button></figcaption>
+</figure>
+
 这种时序问题，颜色函数写得再好也没用，更别提把动辄几百毫秒的本地 VLM 挡在每次点击的绘制前面了。我们也拿 Dark Reader 的动态引擎做过对照，把同一套变色函数塞进不同的执行路径里跑。至少在当时测的那几组交互上，颜色怎么算和页面闪不闪白，可以拆开处理。
 
 最后这块拆成了三个补丁来修：[#4](https://github.com/hhh2210/semantic-dark/pull/4) 处理页面内的重扫和交互，[#5](https://github.com/hhh2210/semantic-dark/pull/5) 修 HN 长页面在 quirks mode 下采样点跑到视口外的问题，[#6](https://github.com/hhh2210/semantic-dark/pull/6) 在 MPA 新文档首帧之前先垫一层暗色底。
@@ -75,6 +80,11 @@ last_modified_at: 2026-11-05
 | `#ffffff` | `#1f1f1f` | `#333333` |
 | `#dddddd` | `#232323` | `#4e4e4e` |
 | `#cccccc` | `#252525` | `#5c5c5c` |
+
+<figure class="film">
+  <canvas data-film="dark-layers" width="1280" height="720" role="img" aria-label="动画：同一个有三层灰的页面变暗。原来的映射把三层压到相差 6 级灰，WebKit 公开函数让它们相差 41 级灰。"></canvas>
+  <figcaption>表里的三个灰阶画成页面的样子。 <button type="button" data-film-toggle hidden>暂停</button></figcaption>
+</figure>
 
 看这个表就明白为什么以前很多卡片和分区分不出来了。新映射拉开了背景层次，虽然不敢说对所有网站都更好，但之前看着发闷的原因算是找到了。
 
@@ -118,3 +128,5 @@ last_modified_at: 2026-11-05
 回头看，我最开始想让 System 1 管的事太多了。首帧和交互闪白属于渲染时序，颜色映射可以借鉴公开实现，这个 logo 的笔画对比度也能直接计算。先把这些地方做好，再拿剩下的失败样例去比较 baseline 和小模型，才知道它还值得负责哪些判断。
 
 代码和实验执行大部分交给 coding agent，我负责提问题、看结果，以及在它觉得“测试过了就可以结束”的时候让它继续往下查。
+
+<script type="module" src="{{ '/assets/film/embed.js' | relative_url }}"></script>

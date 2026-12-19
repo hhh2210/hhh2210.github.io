@@ -34,6 +34,11 @@ R1背后的强化学习引发了一个非常有争议的辩论：强化学习究
 
 最有说服力的是,ProRL识别出了**"zero-to-hero"的 OOD(out of distribution)任务,在这些任务上基座模型无论如何采样都达不到任何成功(pass@128 = 0%),而强化学习训练的模型却达到了近乎完美的准确率**。他们的创造性指数分析——测量与预训练数据的n-gram重叠——显示强化学习模型生成的解决方案重叠度降低,表明是新颖的推理模式而不是记忆。
 
+<figure class="film">
+  <canvas data-film="pass-at-k" width="1280" height="720" role="img" aria-label="动画：60 道题上的 pass@k。第一批题里，RL 后的模型在 k 小时领先，k 变大后被基座反超；第二批题里，基座采样多少次都是零。"></canvas>
+  <figcaption>两种说法为什么都能拿出证据。这是概率模型的示意，题目难度是编的，不是论文数据。 <button type="button" data-film-toggle hidden>暂停</button></figcaption>
+</figure>
+
 ## The battle over metrics:
 
 无法解决这场辩论的部分原因在于对测量方法的根本性分歧。辩论核心的pass@k指标评估k个采样输出中是否至少有一个是正确的,揭示了模型能解决什么问题的边界。Yue 的团队认为这个指标恰当地捕捉了能力边界——如果基座模型可以在256次尝试内解决一个问题,那么这种能力就存在于模型中。强化学习的价值仅仅是让正确解决方案在第一次尝试时更有可能出现。
@@ -97,3 +102,5 @@ DeepSeek-R1-Zero[^5]可能是这场辩论中最令人困惑的数据点。这个
 [^4]: Hou, et al. (2024). Does RLHF Scale? Exploring the Impacts from Data, Model, and Method. arXiv:2412.06000. [https://arxiv.org/html/2412.06000v1](https://arxiv.org/html/2412.06000v1)
 
 [^5]: DeepSeek-AI. (2025). DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv:2501.12948. [https://arxiv.org/pdf/2501.12948](https://arxiv.org/pdf/2501.12948)
+
+<script type="module" src="{{ '/assets/film/embed.js' | relative_url }}"></script>
